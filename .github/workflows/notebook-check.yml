@@ -1,0 +1,16 @@
+name: Notebook source checks
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  notebook-source:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Check notebook source without private data
+        run: python scripts/validate_notebook.py

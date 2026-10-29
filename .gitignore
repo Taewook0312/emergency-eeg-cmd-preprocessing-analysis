@@ -1,0 +1,25 @@
+# Private clinical recordings and derived files
+data/
+results/
+*.edf
+*.EDF
+*.fif
+*.set
+*.vhdr
+*.eeg
+*.vmrk
+*.xlsx
+*.xls
+*.csv
+*.pkl
+*.pickle
+
+# Jupyter and Python
+.ipynb_checkpoints/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.env.*
+.DS_Store
