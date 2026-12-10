@@ -1,4 +1,4 @@
-# Do not commit clinical recordings, identifiable records, or derived patient-level data.
+# Clinical recordings and derived patient-level data
 data/
 raw/
 derived/
@@ -24,21 +24,16 @@ outputs/
 *.h5
 *.hdf5
 
-# Local secrets and configuration
-.env
-.env.*
-credentials*
-secrets*
-config.local.*
-
-# Python / Jupyter
+# Python / notebook and credentials
 __pycache__/
 *.py[cod]
 .ipynb_checkpoints/
 .venv/
 venv/
 .pytest_cache/
-
-# System files
+.env
+.env.*
+credentials*
+secrets*
 .DS_Store
 Thumbs.db
