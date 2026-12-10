@@ -1,87 +1,44 @@
-# Emergency EEG CMD: Preprocessing and Analysis
+# Quantitative EEG in Emergency Department Patients With Altered Consciousness
 
-This repository contains Python research code for analyzing **CMD (command-following) GO/NOGO responses** in EEG recordings from emergency department patients. It documents the preprocessing, quality control (QC), feature extraction, and statistical analysis procedures implemented in the Jupyter Notebook used for the study.
+**Research repository:** *Incremental Prognostic Value of Automated Quantitative EEG in Emergency Department Patients With Altered Consciousness*  
+**Manuscript status:** Submitted to *Epilepsia* (December 2026)
 
-## Repository Structure
+This repository is intended for the **automated EEG preprocessing and quantitative feature-analysis code** used in the ER consciousness study. The earlier CMD (command-following GO/NOGO) project is a different study and has been removed from the current repository files.
+
+> **Code release status: pending.** The actual ER consciousness preprocessing and feature-extraction scripts have **not yet been supplied or uploaded**. The documentation below describes the submitted methods; it is not executable study code. Please do not cite this repository as a completed code release until those scripts have been reviewed and added.
+
+## Study overview
+
+The study included **4,141 emergency department encounters in 3,743 patients** who underwent routine EEG for altered consciousness. Automated EEG analysis produced **3,944 recording-level features** from 29 quantitative EEG measures, 17 spatial units and eight temporal summary statistics.
+
+## EEG preprocessing described in the manuscript
+
+1. Read Grass-Twin or Nicolet recordings, with 200 Hz acquisition and common-average reference.
+2. Correct signal polarity and harmonize legacy 10–20 channel names.
+3. Apply 1–99 Hz filtering and automated ICA-based EKG/EOG artifact correction.
+4. Divide recordings into non-overlapping 10-second epochs and use AutoReject to repair or reject artifacts.
+5. Retain up to 90 artifact-clean epochs from the end of the recording and apply 1–40 Hz filtering for feature extraction.
+
+## Quantitative EEG feature analysis
+
+The manuscript defines 29 measures in six families: amplitude/distribution, band power, spectral summary/ratios, complexity, connectivity, and graph measures. Features are calculated for 16 scalp electrodes and one whole-head summary, then aggregated across epochs using eight temporal statistics.
+
+See [Preprocessing and Feature Methods](docs/preprocessing-and-features.md) for a detailed description derived from the submitted manuscript.
+
+## Repository files
 
 ```text
-notebooks/
-  cmd_eeg_preprocessing_analysis.ipynb  # Integrated preprocessing and analysis
+README.md                           # Project overview and current release status
 docs/
-  analysis-methods.md                   # Analysis methodology
-  input-and-privacy.md                  # Input requirements and data privacy
-scripts/
-  validate_notebook.py                  # Source validation without clinical data
-.github/workflows/
-  notebook-check.yml                   # Automated GitHub checks
-requirements.txt                       # Python dependencies
-.gitignore                             # Files excluded from version control
+  preprocessing-and-features.md     # Methods from manuscript and supplement
+  code-release-status.md            # Source-code availability checklist
+.gitignore                          # Excludes clinical datasets and local outputs
 ```
 
-**Main analysis code:** [CMD EEG Preprocessing and Analysis Notebook](notebooks/cmd_eeg_preprocessing_analysis.ipynb)
+**The original Python source files are still required** for this repository to serve as a reproducible code release. The clinical dataset is not intended to be made public.
 
-## Analysis Workflow
+## Availability and privacy
 
-1. **EDF and event synchronization:** Synchronize the EDF recording with a previously prepared CMD annotation spreadsheet, including S/E markers and GO/NOGO events. The code supports `natus` and `twin` input modes.
-2. **EEG preprocessing:** Standardize channel labels according to the 10–20 system (up to 19 channels), apply the montage and a 1–30 Hz filter, perform ICA-based artifact handling, and divide each 10-second CMD period into five 2-second epochs.
-3. **Quality control (QC):** Use `autoreject` to assess bad epochs and identify valid trials and GO/NOGO pairs.
-4. **Feature extraction and analysis:** Compute CSD/Surface Laplacian, multitaper PSD, band power, SVM-based GO/NOGO AUC, permutation tests, Higuchi fractal dimension (FD), Lempel–Ziv complexity (LZC), permutation entropy, phase-amplitude coupling (PAC), and paired statistical comparisons.
-5. **Output:** Save QC summaries and analysis results to the local `results/` directory.
+The clinical EEG and patient-level data cannot be published publicly. The manuscript states that de-identified supporting data may be shared by the corresponding authors on reasonable request, subject to institutional review board approval and a data transfer agreement.
 
-For additional details, see [Analysis Methods](docs/analysis-methods.md).
-
-## Installation and Usage
-
-Install the required Python packages and launch JupyterLab:
-
-```bash
-python -m pip install -r requirements.txt
-jupyter lab
-```
-
-Use local data paths that are authorized for your research environment.
-
-**Windows PowerShell example**
-
-```powershell
-$env:EEG_EDF_PATH="D:\your_private_data\recording.edf"
-$env:EEG_ANNOTATION_PATH="D:\your_private_data\cmd_annotations.xlsx"
-$env:EEG_OUTPUT_DIR="results"
-$env:EEG_ANNOTATION_MODE="natus"
-$env:EEG_CHANNEL_FORMAT="nicolet"
-```
-
-**macOS/Linux example**
-
-```bash
-export EEG_EDF_PATH=/path/to/authorized/recording.edf
-export EEG_ANNOTATION_PATH=/path/to/authorized/cmd_annotations.xlsx
-export EEG_OUTPUT_DIR=results
-export EEG_ANNOTATION_MODE=natus
-export EEG_CHANNEL_FORMAT=nicolet
-```
-
-- `EEG_ANNOTATION_MODE=natus`: Use S/E annotations embedded in the EDF recording.
-- `EEG_ANNOTATION_MODE=twin`: Use separately recorded acquisition start and S/E times. Set `TWIN_RECORDING_START`, `TWIN_S_TIME`, and `TWIN_E_TIME` in `HH:MM:SS.ss` format.
-- `EEG_CHANNEL_FORMAT=nicolet` or `natus`: Select the channel-name standardization procedure for the recording system.
-
-Open the [Notebook](notebooks/cmd_eeg_preprocessing_analysis.ipynb) and execute its cells sequentially. The input annotation file must be an `.xlsx` spreadsheet with event timing and annotations already prepared and aligned. The preceding procedure used to generate this spreadsheet is not included in the current notebook. See [Input Requirements and Data Privacy](docs/input-and-privacy.md) for the relevant input fields and precautions.
-
-## Code and Reproducibility Notes
-
-- The original sequence of calculations and dependencies between notebook variables has been retained to preserve the research workflow.
-- Prior execution outputs, personal computer paths, and patient-specific input information were removed when preparing the GitHub version.
-- The complete workflow was not rerun on patient data during this documentation update.
-- Since exact dependency versions were not specified in the original source, `requirements.txt` lists package names without pinned versions. The validated Python and package versions should be documented when preparing a reproducible publication release.
-
-**Data-independent source validation**
-
-```bash
-python scripts/validate_notebook.py
-```
-
-GitHub Actions checks Python syntax and notebook structure automatically. These checks do not constitute numerical validation of the clinical analysis results.
-
-## Data Availability and Privacy
-
-Patient EDF recordings, identifiable patient information, annotation spreadsheets, and patient-level feature or result tables are not included in this repository. The repository is currently private. Any public release, licensing, or citation information should be determined in accordance with the principal investigator's approval and institutional policies.
+The manuscript currently references this exact GitHub URL in its Data Availability statement. The repository remains private until the original ER consciousness source code has been uploaded, checked for sensitive information, and approved for public release.

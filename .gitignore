@@ -1,6 +1,10 @@
-# Private clinical recordings and derived files
+# Do not commit clinical recordings, identifiable records, or derived patient-level data.
 data/
+raw/
+derived/
 results/
+output/
+outputs/
 *.edf
 *.EDF
 *.fif
@@ -8,18 +12,33 @@ results/
 *.vhdr
 *.eeg
 *.vmrk
+*.csv
+*.tsv
 *.xlsx
 *.xls
-*.csv
+*.parquet
 *.pkl
 *.pickle
+*.npy
+*.npz
+*.h5
+*.hdf5
 
-# Jupyter and Python
-.ipynb_checkpoints/
-__pycache__/
-*.py[cod]
-.venv/
-venv/
+# Local secrets and configuration
 .env
 .env.*
+credentials*
+secrets*
+config.local.*
+
+# Python / Jupyter
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+.pytest_cache/
+
+# System files
 .DS_Store
+Thumbs.db
